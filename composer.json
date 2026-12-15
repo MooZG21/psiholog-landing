@@ -1,0 +1,12 @@
+{
+    "name": "portfolio/psiholog-landing",
+    "description": "Лендинг психолога: HTML/CSS/JS + PHP-обработчик форм (Telegram + SMTP)",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "phpmailer/phpmailer": "^6.8"
+    },
+    "config": {
+        "platform-check": false
+    }
+}

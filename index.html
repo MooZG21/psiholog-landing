@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- ============ SEO ============ -->
+    <!-- Замените https://annavetrova.ru на ваш домен после деплоя -->
+    <title>Анна Ветрова — психолог онлайн. Тревога, выгорание, КПТ</title>
+    <meta name="description" content="Клинический психолог Анна Ветрова: онлайн-консультации при тревоге, панических атаках и выгорании. Программа «Спокойствие за 8 недель». Первая диагностика — бесплатно.">
+    <link rel="canonical" href="https://annavetrova.ru/">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph (превью в соцсетях и мессенджерах) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:url" content="https://annavetrova.ru/">
+    <meta property="og:site_name" content="Анна Ветрова — психолог">
+    <meta property="og:title" content="Спокойствие — это навык. Онлайн-работа с тревогой и выгоранием">
+    <meta property="og:description" content="Клинический психолог, КПТ. Программа «Спокойствие за 8 недель»: диагностика, работа с причинами, закрепление результата. Первая встреча — бесплатно.">
+    <meta property="og:image" content="https://annavetrova.ru/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- ============ Иконки и стили ============ -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+    <!-- Шрифты: self-hosted woff2 (cyrillic + latin), preload только 2 основных -->
+    <link rel="preload" href="fonts/cormorant-garamond-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/manrope-200-800-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JSON-LD: разметка организации для поисковиков -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Анна Ветрова — клинический психолог",
+        "description": "Онлайн-консультации при тревоге, панических атаках и выгорании. КПТ, программа «Спокойствие за 8 недель».",
+        "url": "https://annavetrova.ru/",
+        "image": "https://annavetrova.ru/img/og-cover.jpg",
+        "priceRange": "4000 RUB",
+        "areaServed": "RU",
+        "knowsLanguage": "ru"
+    }
+    </script>
+
+    <!-- Скрипт: defer, чтобы не блокировать отрисовку -->
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#request">Перейти к форме записи</a>
+
+    <!-- ================= Шапка ================= -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#" class="logo" aria-label="Анна Ветрова — на главную">
+                <span class="logo__mark" aria-hidden="true">АВ</span>
+                <span class="logo__text">
+                    <strong>Анна Ветрова</strong>
+                    <small>клинический психолог</small>
+                </span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Основная навигация">
+                <ul class="nav__list">
+                    <li><a class="nav__link" href="#program">Как я работаю</a></li>
+                    <li><a class="nav__link" href="#about">Обо мне</a></li>
+                    <li><a class="nav__link" href="#reviews">Отзывы</a></li>
+                    <li><a class="nav__link" href="#faq">Вопросы</a></li>
+                </ul>
+                <a class="btn btn--primary nav__cta" href="#request">Записаться</a>
+            </nav>
+
+            <button class="burger" id="burger" type="button"
+                    aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+                <span class="burger__line" aria-hidden="true"></span>
+                <span class="burger__line" aria-hidden="true"></span>
+                <span class="burger__line" aria-hidden="true"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= Hero: оффер с УТП ================= -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__inner">
+                <div class="hero__content">
+                    <p class="hero__kicker reveal">Клинический психолог · онлайн · КПТ</p>
+                    <h1 class="hero__title reveal" id="hero-title">
+                        Спокойствие&nbsp;— это навык. <em>Я научу вас ему.</em>
+                    </h1>
+                    <p class="hero__lead reveal">
+                        Помогаю справиться с тревогой, паническими атаками и выгоранием
+                        за 8 недель структурированной работы. Без «поговорим и разойдёмся» —
+                        с понятным планом, домашними практиками и измеримым результатом.
+                    </p>
+
+                    <div class="hero__actions reveal">
+                        <a class="btn btn--primary btn--lg" href="#request">Записаться на бесплатную диагностику</a>
+                        <a class="btn btn--ghost btn--lg" href="#program">Как проходит работа</a>
+                    </div>
+
+                    <ul class="hero__facts reveal" aria-label="Ключевые факты">
+                        <li><strong>6 лет</strong> частной практики</li>
+                        <li><strong>300+</strong> клиентов</li>
+                        <li><strong>2 800+</strong> часов консультаций</li>
+                    </ul>
+                </div>
+
+                <figure class="hero__photo reveal">
+                    <!-- picture + webp: JPEG-фолбэк для старых браузеров -->
+                    <picture>
+                        <source srcset="img/hero-portrait.webp" type="image/webp">
+                        <img src="img/hero-portrait.jpg" width="432" height="576"
+                             alt="Клинический психолог Анна Ветрова" fetchpriority="high">
+                    </picture>
+                    <figcaption class="hero__badge">
+                        <span class="hero__badge-num">8 недель</span>
+                        <span>средний срок работы<br>с тревожностью</span>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ================= Боли аудитории ================= -->
+        <section class="pains section" aria-labelledby="pains-title">
+            <div class="container">
+                <p class="section__kicker reveal">Узнаёте себя?</p>
+                <h2 class="section__title reveal" id="pains-title">
+                    С тревогой вы не «слишком чувствительная».<br>Вам просто не объяснили, как она устроена.
+                </h2>
+
+                <ul class="pains__grid" role="list">
+                    <li class="pain-card reveal">
+                        <h3>Просыпаетесь уставшей</h3>
+                        <p>Сон не восстанавливает: ночью мозг продолжает «решать» задачи, которых боялся днём.</p>
+                    </li>
+                    <li class="pain-card reveal">
+                        <h3>Мысли ходят по кругу</h3>
+                        <p>Одна и та же ситуация прокручивается десятки раз, а решение так и не появляется.</p>
+                    </li>
+                    <li class="pain-card reveal">
+                        <h3>Раздражаетесь на близких</h3>
+                        <p>Срываетесь на тех, кого любите, а потом вините себя — и круг замыкается.</p>
+                    </li>
+                    <li class="pain-card reveal">
+                        <h3>Накрывают панические атаки</h3>
+                        <p>Внезапное сердцебиение и страх «что-то не так» — вы уже избегаете мест, где это случилось.</p>
+                    </li>
+                    <li class="pain-card reveal">
+                        <h3>Работа съедает всё</h3>
+                        <p>Отдых перестал радовать, вечера превращаются в «долистал ленту и спать», а в понедельник всё заново.</p>
+                    </li>
+                    <li class="pain-card reveal">
+                        <h3>Не получается расслабиться</h3>
+                        <p>Даже в отпуске внутри включён «фоновый тревожный канал» — отключить его силой воли не выходит.</p>
+                    </li>
+                </ul>
+
+                <p class="pains__note reveal">
+                    Если узнали себя хотя бы в двух пунктах — это не слабость и не «просто усталость».
+                    Это работа тревожного мозга, и её можно перенастроить. Именно этим мы займёмся.
+                </p>
+            </div>
+        </section>
+
+        <!-- ================= Программа работы ================= -->
+        <section class="program section" id="program" aria-labelledby="program-title">
+            <div class="container">
+                <p class="section__kicker reveal">Программа</p>
+                <h2 class="section__title reveal" id="program-title">«Спокойствие за 8 недель»</h2>
+                <p class="section__lead reveal">
+                    Структура вместо бесконечных сессий: на каждой неделе понятные цели,
+                    инструменты и домашние практики. Длительность — 8–10 сессий, 50 минут, онлайн.
+                </p>
+
+                <ol class="program__steps" role="list">
+                    <li class="step reveal">
+                        <div class="step__head">
+                            <span class="step__num">01</span>
+                            <h3 class="step__title">Диагностика</h3>
+                            <span class="step__when">недели 1–2</span>
+                        </div>
+                        <p>Собираем карту вашей тревоги: откуда она, чем подпитывается, как проявляется в теле. Даём первые инструменты быстрой помощи — уже после второй встречи становится легче.</p>
+                    </li>
+                    <li class="step reveal">
+                        <div class="step__head">
+                            <span class="step__num">02</span>
+                            <h3 class="step__title">Работа с причинами</h3>
+                            <span class="step__when">недели 3–6</span>
+                        </div>
+                        <p>Разбираем мышление по методу КПТ: ловушки «чтения мыслей», катастрофизации и перфекционизма. Отрабатываем на реальных ситуациях — от рабочих дедлайнов до разговоров в семье.</p>
+                    </li>
+                    <li class="step reveal">
+                        <div class="step__head">
+                            <span class="step__num">03</span>
+                            <h3 class="step__title">Закрепление</h3>
+                            <span class="step__when">недели 7–8</span>
+                        </div>
+                        <p>Собираем личный «аптечный набор»: план действий на случай стресса, дыхательные и когнитивные практики, чек-лист профилактики. Результат держится без постоянной поддержки психолога.</p>
+                    </li>
+                </ol>
+
+                <div class="program__offer reveal">
+                    <div class="program__offer-text">
+                        <h3>Что вы получаете</h3>
+                        <ul>
+                            <li>План работы на все 8 недель — уже после первой диагностики</li>
+                            <li>Практики между сессиями: 10–15 минут в день, без «домашек на вечер»</li>
+                            <li>Переписку со мной между встречами — если накрывает раньше</li>
+                            <li>Итоговый конспект: как поддерживать состояние самостоятельно</li>
+                        </ul>
+                    </div>
+                    <div class="program__price">
+                        <p class="program__price-label">Сессия 50 минут</p>
+                        <p class="program__price-value">4 000 ₽</p>
+                        <p class="program__price-note">Первая диагностика 30 минут — бесплатно</p>
+                        <a class="btn btn--primary" href="#request">Занять место на диагностике</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Обо мне ================= -->
+        <section class="about section" id="about" aria-labelledby="about-title">
+            <div class="container about__inner">
+                <figure class="about__photo reveal">
+                    <picture>
+                        <source srcset="img/about-office.webp" type="image/webp">
+                        <img src="img/about-office.jpg" width="576" height="432"
+                             alt="Кабинет для онлайн-консультаций Анны Ветровой" loading="lazy">
+                    </picture>
+                </figure>
+                <div class="about__content">
+                    <p class="section__kicker reveal">Обо мне</p>
+                    <h2 class="section__title reveal" id="about-title">Анна Ветрова</h2>
+                    <div class="about__text reveal">
+                        <p>
+                            Клинический психолог, магистратура МГУ по клинической психологии.
+                            Сертифицированный специалист по когнитивно-поведенческой терапии (КПТ),
+                            регулярно повышаю квалификацию: ДБТ-подход, работа с травмой, майндфулнесс.
+                        </p>
+                        <p>
+                            6 лет в частной практике, более 300 клиентов с тревожными расстройствами,
+                            паническими атаками и выгоранием. Работаю строго в рамках своей компетенции:
+                            если вопрос выходит за границы психологической помощи — честно скажу
+                            и порекомендую врача.
+                        </p>
+                        <p>
+                            На первой бесплатной встрече не «лечим», а знакомимся: вы рассказываете
+                            запрос, я объясняю, как буду помогать, и вы решаете, подходит ли вам
+                            такой формат. Никаких обязательств.
+                        </p>
+                    </div>
+                    <ul class="about__facts reveal" aria-label="Цифры практики">
+                        <li><strong>6 лет</strong><span>практики</span></li>
+                        <li><strong>300+</strong><span>клиентов</span></li>
+                        <li><strong>2 800+</strong><span>часов консультаций</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Отзывы ================= -->
+        <section class="reviews section" id="reviews" aria-labelledby="reviews-title">
+            <div class="container">
+                <p class="section__kicker reveal">Отзывы</p>
+                <h2 class="section__title reveal" id="reviews-title">Что изменилось у моих клиентов</h2>
+
+                <div class="reviews__grid">
+                    <figure class="review reveal">
+                        <blockquote>
+                            «Пришла с паническими атаками в метро — боялась выходить из дома одна.
+                            Через два месяца снова ездила на работу без «плана Б» и без страха.
+                            Анна не хихикает над страхами и не давит: с ней спокойно и по делу».
+                        </blockquote>
+                        <figcaption>
+                            <span class="review__avatar" aria-hidden="true">М</span>
+                            <span><strong>Марина, 29 лет</strong><br>панические атаки, 14 сессий</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="review reveal">
+                        <blockquote>
+                            «Выгорание на работе дошло до того, что плакала в туалете между созвонами.
+                            После программы «8 недель» впервые за два года почувствовала, что вечером
+                            у меня есть силы на жизнь, а не только на отсыпание. Заметили даже коллеги».
+                        </blockquote>
+                        <figcaption>
+                            <span class="review__avatar" aria-hidden="true">Е</span>
+                            <span><strong>Екатерина, 34 года</strong><br>выгорание, 10 сессий</span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="review reveal">
+                        <blockquote>
+                            «Скептик: думал, что психолог — это «поговорим о детстве». Оказалось — конкретные
+                            техники и понятный план. Тревога перед выступлениями с 9 из 10 снизилась до 3.
+                            Рекомендую тем, кто любит подходить ко всему системно».
+                        </blockquote>
+                        <figcaption>
+                            <span class="review__avatar" aria-hidden="true">Д</span>
+                            <span><strong>Дмитрий, 41 год</strong><br>социальная тревожность, 8 сессий</span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <p class="reviews__note reveal">Имена изменены по просьбе клиентов. Скриншоты согласий на публикацию покажу при знакомстве.</p>
+            </div>
+        </section>
+
+        <!-- ================= FAQ ================= -->
+        <section class="faq section" id="faq" aria-labelledby="faq-title">
+            <div class="container faq__inner">
+                <div class="faq__intro">
+                    <p class="section__kicker reveal">Вопросы</p>
+                    <h2 class="section__title reveal" id="faq-title">Частые вопросы</h2>
+                    <p class="section__lead reveal">
+                        Не нашли свой вопрос — задайте его в форме ниже, отвечу лично.
+                    </p>
+                </div>
+
+                <div class="faq__list">
+                    <details class="faq-item reveal">
+                        <summary><h3>Сколько сессий понадобится?</h3></summary>
+                        <p>Средняя программа занимает 8–10 сессий. Точная оценка — после бесплатной диагностики: я не буду обещать «три встречи и всё пройдёт», если ваш случай сложнее.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary><h3>Онлайн так же эффективно, как очно?</h3></summary>
+                        <p>Исследования КПТ показывают сопоставимую эффективность онлайн- и очного формата. Плюс онлайн: вы в безопасном месте, экономите дорогу, а практики между сессиями легче встроить в день.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary><h3>Это конфиденциально?</h3></summary>
+                        <p>Да. Всё, что вы рассказали, остаётся между нами: я работаю в этическом кодексе АНПП и не передаю информацию третьим лицам, кроме случаев прямой угрозы жизни.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary><h3>Сколько стоит и как оплатить?</h3></summary>
+                        <p>Сессия 50 минут — 4 000 ₽, оплата после встречи. Первая диагностика 30 минут бесплатно. Отмена — не позднее чем за 24 часа, иначе сессия оплачивается.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary><h3>А если мне не подойдёт?</h3></summary>
+                        <p>Скажете об этом на первой встрече — и это нормально. Подберу для вас рабочие альтернативы: другого специалиста или формат, который лучше подходит под ваш запрос.</p>
+                    </details>
+                    <details class="faq-item reveal">
+                        <summary><h3>Психолог — это не «медленно и скучно»?</h3></summary>
+                        <p>КПТ — самый исследованный метод при тревожности: работаем с конкретными мыслями и поведением «здесь и сейчас», а не годами разбираем прошлое. У вас всегда есть план на текущую неделю.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= Форма заявки ================= -->
+        <section class="request section" id="request" aria-labelledby="request-title">
+            <div class="container request__inner">
+                <div class="request__intro">
+                    <p class="section__kicker reveal">Запись</p>
+                    <h2 class="section__title reveal" id="request-title">Бесплатная диагностика 30 минут</h2>
+                    <p class="section__lead reveal">
+                        Познакомимся, разберём ваш запрос и я объясню, как могу помочь.
+                        Отвечаю в течение дня. Никаких обязательств и «продаж на встрече».
+                    </p>
+                    <ul class="request__contacts">
+                        <li>Telegram: <a href="https://t.me/anna_vetrova_psih">@anna_vetrova_psih</a></li>
+                        <li>Email: <a href="mailto:hello@annavetrova.ru">hello@annavetrova.ru</a></li>
+                    </ul>
+                </div>
+
+                <form class="form" id="lead-form" action="php/send.php" method="post" novalidate>
+                    <!-- honeypot: скрытое поле от ботов, людьми не заполняется -->
+                    <label class="hp-field" aria-hidden="true">
+                        Не заполняйте это поле
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </label>
+
+                    <div class="form__field">
+                        <label for="name">Как к вам обращаться <span class="req">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Например, Мария"
+                               autocomplete="name" required maxlength="60">
+                        <span class="form__error" data-error-for="name"></span>
+                    </div>
+
+                    <div class="form__field">
+                        <label for="contact">Телефон или Telegram <span class="req">*</span></label>
+                        <input type="text" id="contact" name="contact" placeholder="+7 ... или @nickname"
+                               autocomplete="tel" required maxlength="60">
+                        <span class="form__error" data-error-for="contact"></span>
+                    </div>
+
+                    <div class="form__field">
+                        <label for="message">Что вас беспокоит <span class="form__optional">(необязательно)</span></label>
+                        <textarea id="message" name="message" rows="4" maxlength="1000"
+                                  placeholder="Пара слов о запросе — это поможет мне подготовиться"></textarea>
+                        <span class="form__error" data-error-for="message"></span>
+                    </div>
+
+                    <div class="form__field form__field--checkbox">
+                        <label class="checkbox">
+                            <input type="checkbox" id="consent" name="consent" required>
+                            <span class="checkbox__box" aria-hidden="true"></span>
+                            <span>Согласен(а) на <a href="#" target="_blank" rel="noopener">обработку персональных данных</a> (152-ФЗ)</span>
+                        </label>
+                        <span class="form__error" data-error-for="consent"></span>
+                    </div>
+
+                    <button class="btn btn--primary btn--lg form__submit" type="submit">
+                        Записаться на диагностику
+                    </button>
+                    <p class="form__hint">Отправляя форму, вы не подписываетесь ни на что, кроме разговора о себе.</p>
+
+                    <!-- Статусы отправки заполняются из JS -->
+                    <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= Подвал ================= -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <div class="footer__col">
+                <a href="#" class="logo" aria-label="Анна Ветрова — на главную">
+                    <span class="logo__mark" aria-hidden="true">АВ</span>
+                    <span class="logo__text">
+                        <strong>Анна Ветрова</strong>
+                        <small>клинический психолог</small>
+                    </span>
+                </a>
+                <p class="footer__disclaimer">
+                    Психологические консультации не являются медицинской услугой
+                    и не заменяют помощь врача. При остром состоянии обратитесь
+                    к психиатру или на горячую линию психологической помощи.
+                </p>
+            </div>
+            <nav class="footer__col" aria-label="Навигация в подвале">
+                <h3>Разделы</h3>
+                <ul>
+                    <li><a href="#program">Как я работаю</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#faq">Вопросы</a></li>
+                    <li><a href="#request">Запись</a></li>
+                </ul>
+            </nav>
+            <div class="footer__col">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><a href="https://t.me/anna_vetrova_psih" target="_blank" rel="noopener">Telegram</a></li>
+                    <li><a href="mailto:hello@annavetrova.ru">hello@annavetrova.ru</a></li>
+                    <li><a href="tel:+79000000000">+7 (900) 000-00-00</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer__bottom">
+            <p>© <span id="year">2025</span> Анна Ветрова. Демо-проект для портфолио.</p>
+        </div>
+    </footer>
+</body>
+</html>

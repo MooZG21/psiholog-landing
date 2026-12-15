@@ -1,0 +1,7 @@
+# Разрешаем индексацию всего сайта
+User-agent: *
+Allow: /
+Disallow: /php/          # служебные скрипты не должны быть в выдаче
+
+# Замените домен на свой после деплоя
+Sitemap: https://annavetrova.ru/sitemap.xml
