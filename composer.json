@@ -4,9 +4,8 @@
     "type": "project",
     "require": {
         "php": ">=7.4",
+        "ext-curl": "*",
+        "ext-mbstring": "*",
         "phpmailer/phpmailer": "^6.8"
-    },
-    "config": {
-        "platform-check": false
     }
 }

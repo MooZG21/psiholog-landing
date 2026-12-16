@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Флаг «JS работает»: reveal-анимации включаются только при нём,
+         чтобы страница не осталась пустой без JavaScript -->
+    <script>document.documentElement.classList.add('js');</script>
 
     <!-- ============ SEO ============ -->
     <!-- Замените https://annavetrova.ru на ваш домен после деплоя -->
@@ -21,6 +24,7 @@
     <meta property="og:image" content="https://annavetrova.ru/img/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Анна Ветрова — клинический психолог, онлайн-консультации">
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- ============ Иконки и стили ============ -->
@@ -28,7 +32,7 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
     <!-- Шрифты: self-hosted woff2 (cyrillic + latin), preload только 2 основных -->
-    <link rel="preload" href="fonts/cormorant-garamond-600-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cormorant-garamond-300-700-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/manrope-200-800-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="fonts/fonts.css">
     <link rel="stylesheet" href="css/style.css">
@@ -52,7 +56,7 @@
     <script src="js/main.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#request">Перейти к форме записи</a>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
 
     <!-- ================= Шапка ================= -->
     <header class="header" id="header">
@@ -84,7 +88,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <!-- ================= Hero: оффер с УТП ================= -->
         <section class="hero" aria-labelledby="hero-title">
             <div class="container hero__inner">
@@ -118,10 +122,11 @@
                         <img src="img/hero-portrait.jpg" width="432" height="576"
                              alt="Клинический психолог Анна Ветрова" fetchpriority="high">
                     </picture>
-                    <figcaption class="hero__badge">
+                    <!-- Плашка «8 недель» — не подпись к фото, поэтому div, а не figcaption -->
+                    <div class="hero__badge">
                         <span class="hero__badge-num">8 недель</span>
                         <span>средний срок работы<br>с тревожностью</span>
-                    </figcaption>
+                    </div>
                 </figure>
             </div>
         </section>
@@ -364,7 +369,7 @@
                         Отвечаю в течение дня. Никаких обязательств и «продаж на встрече».
                     </p>
                     <ul class="request__contacts">
-                        <li>Telegram: <a href="https://t.me/anna_vetrova_psih">@anna_vetrova_psih</a></li>
+                        <li>Telegram: <a href="https://t.me/anna_vetrova_psih" target="_blank" rel="noopener">@anna_vetrova_psih</a></li>
                         <li>Email: <a href="mailto:hello@annavetrova.ru">hello@annavetrova.ru</a></li>
                     </ul>
                 </div>
@@ -379,31 +384,31 @@
                     <div class="form__field">
                         <label for="name">Как к вам обращаться <span class="req">*</span></label>
                         <input type="text" id="name" name="name" placeholder="Например, Мария"
-                               autocomplete="name" required maxlength="60">
-                        <span class="form__error" data-error-for="name"></span>
+                               autocomplete="name" required maxlength="60" aria-describedby="error-name">
+                        <span class="form__error" id="error-name" data-error-for="name"></span>
                     </div>
 
                     <div class="form__field">
                         <label for="contact">Телефон или Telegram <span class="req">*</span></label>
                         <input type="text" id="contact" name="contact" placeholder="+7 ... или @nickname"
-                               autocomplete="tel" required maxlength="60">
-                        <span class="form__error" data-error-for="contact"></span>
+                               autocomplete="off" required maxlength="60" aria-describedby="error-contact">
+                        <span class="form__error" id="error-contact" data-error-for="contact"></span>
                     </div>
 
                     <div class="form__field">
                         <label for="message">Что вас беспокоит <span class="form__optional">(необязательно)</span></label>
                         <textarea id="message" name="message" rows="4" maxlength="1000"
                                   placeholder="Пара слов о запросе — это поможет мне подготовиться"></textarea>
-                        <span class="form__error" data-error-for="message"></span>
+                        <span class="form__error" id="error-message" data-error-for="message"></span>
                     </div>
 
                     <div class="form__field form__field--checkbox">
                         <label class="checkbox">
-                            <input type="checkbox" id="consent" name="consent" required>
+                            <input type="checkbox" id="consent" name="consent" required aria-describedby="error-consent">
                             <span class="checkbox__box" aria-hidden="true"></span>
-                            <span>Согласен(а) на <a href="#" target="_blank" rel="noopener">обработку персональных данных</a> (152-ФЗ)</span>
+                            <span>Согласен(а) на <a href="privacy.html">обработку персональных данных</a> (152-ФЗ)</span>
                         </label>
-                        <span class="form__error" data-error-for="consent"></span>
+                        <span class="form__error" id="error-consent" data-error-for="consent"></span>
                     </div>
 
                     <button class="btn btn--primary btn--lg form__submit" type="submit">
@@ -436,7 +441,7 @@
                 </p>
             </div>
             <nav class="footer__col" aria-label="Навигация в подвале">
-                <h3>Разделы</h3>
+                <p class="footer__heading">Разделы</p>
                 <ul>
                     <li><a href="#program">Как я работаю</a></li>
                     <li><a href="#about">Обо мне</a></li>
@@ -446,7 +451,7 @@
                 </ul>
             </nav>
             <div class="footer__col">
-                <h3>Контакты</h3>
+                <p class="footer__heading">Контакты</p>
                 <ul>
                     <li><a href="https://t.me/anna_vetrova_psih" target="_blank" rel="noopener">Telegram</a></li>
                     <li><a href="mailto:hello@annavetrova.ru">hello@annavetrova.ru</a></li>

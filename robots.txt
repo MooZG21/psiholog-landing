@@ -1,7 +1,14 @@
-# Разрешаем индексацию всего сайта
+# Комментарии — только отдельной строкой: RFC 9309 не допускает
+# инлайн-комментарии после директивы
 User-agent: *
 Allow: /
-Disallow: /php/          # служебные скрипты не должны быть в выдаче
+Disallow: /php/
+
+# Служебные файлы репозитория, попавшие в корень при деплое
+Disallow: /README.md
+Disallow: /PORTFOLIO.md
+Disallow: /CHECKLIST.md
+Disallow: /composer.json
 
 # Замените домен на свой после деплоя
 Sitemap: https://annavetrova.ru/sitemap.xml

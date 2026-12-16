@@ -19,7 +19,8 @@
 
 /* ---------- 1. Токены и сброс ---------- */
 :root {
-    /* Палитра: тёплый кремовый фон + глубокая зелень + терракотовый акцент */
+    /* Палитра: тёплый кремовый фон + глубокая зелень + терракотовый акцент.
+       --accent затемнён до контраста ≥ 4.5:1 на кремовом/белом (WCAG AA) */
     --bg:        #FAF6F0;
     --bg-soft:   #F3EDE3;
     --surface:   #FFFFFF;
@@ -27,9 +28,10 @@
     --ink-soft:  #6B675E;   /* вторичный текст */
     --green:     #2E5E4E;   /* фирменный тёмно-зелёный */
     --green-deep:#24493C;
-    --accent:    #C4714C;   /* терракота — кнопки и акценты */
-    --accent-hover: #AD5F3D;
+    --accent:    #9E5334;   /* терракота — кнопки и акценты */
+    --accent-hover: #8A4327;
     --line:      #E6DFD3;
+    --line-strong: #7D7466; /* бордеры полей: ≥ 3:1 (WCAG 1.4.11) */
 
     /* Типографика */
     --font-head: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -50,6 +52,9 @@ html {
     scroll-behavior: smooth;
     /* sticky-шапка не перекрывает якоря */
     scroll-padding-top: calc(var(--header-h) + 16px);
+    /* clip (не hidden!): не создаёт скролл-контейнер и не ломает position: sticky.
+       Гасит горизонтальный скролл от выехавшего за экран мобильного меню */
+    overflow-x: clip;
 }
 
 body {
@@ -60,6 +65,7 @@ body {
     color: var(--ink);
     background: var(--bg);
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
 }
 
 h1, h2, h3, p, ul, ol, figure, blockquote { margin: 0; }
@@ -127,13 +133,25 @@ h1, h2, h3 {
 .btn--ghost:hover { background: var(--green); color: #fff; }
 .btn--lg { padding: 15px 28px; font-size: 16px; }
 
-/* Появление при скролле: JS добавляет .is-visible через IntersectionObserver */
-.reveal {
+/* Видимый фокус с клавиатуры для всех интерактивных элементов */
+.btn:focus-visible,
+a:focus-visible,
+.burger:focus-visible,
+.faq-item summary:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+}
+.faq-item summary:focus-visible { outline-offset: -2px; }
+
+/* Появление при скролле: JS добавляет .is-visible через IntersectionObserver.
+   Гейтируем через .js (класс ставится инлайном в <head>): без JavaScript
+   страница должна быть полностью видна, а не «пустой». */
+.js .reveal {
     opacity: 0;
     transform: translateY(24px);
     transition: opacity .6s ease, transform .6s ease;
 }
-.reveal.is-visible { opacity: 1; transform: none; }
+.js .reveal.is-visible { opacity: 1; transform: none; }
 
 /* Ссылка-пропуск для навигации с клавиатуры */
 .skip-link {
@@ -154,6 +172,7 @@ h1, h2, h3 {
     top: 0;
     z-index: 50;
     background: rgba(250, 246, 240, .92);
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid transparent;
     transition: border-color .25s, box-shadow .25s;
@@ -208,6 +227,7 @@ h1, h2, h3 {
     visibility: hidden;
     transition: transform .3s ease, visibility .3s;
     z-index: 40;
+    overflow-y: auto; /* длинное меню скроллится на низких экранах */
 }
 /* Открытое мобильное меню (класс вешает JS) */
 .nav.is-open { transform: none; visibility: visible; }
@@ -417,7 +437,7 @@ h1, h2, h3 {
     font-weight: 700;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: rgba(234, 240, 236, .6);
+    color: rgba(234, 240, 236, .75); /* ≥ 4.5:1 на зелёном фоне */
 }
 .step p { color: rgba(234, 240, 236, .82); font-size: 15px; }
 
@@ -446,9 +466,8 @@ h1, h2, h3 {
     height: 14px;
     border-radius: 50%;
     background: #D9A88C;
-    mask: none;
 }
-/* Галочка через inline-SVG-маску не нужна — простая точка-маркер */
+/* Галочка-маркер поверх точки */
 .program__offer li::after {
     content: "";
     position: absolute;
@@ -628,13 +647,14 @@ h1, h2, h3 {
 .form__field textarea {
     width: 100%;
     padding: 12px 14px;
-    border: 1.5px solid var(--line);
+    border: 1.5px solid var(--line-strong);
     border-radius: var(--radius-sm);
     font: inherit;
     color: var(--ink);
     background: #FDFCFA;
     transition: border-color .2s, box-shadow .2s;
 }
+.form__field textarea { resize: vertical; }
 .form__field input:focus,
 .form__field textarea:focus {
     outline: none;
@@ -644,6 +664,7 @@ h1, h2, h3 {
 /* Состояние с ошибкой (класс вешает JS-валидатор) */
 .form__field.has-error input,
 .form__field.has-error textarea { border-color: #C0392B; }
+.form__field--checkbox.has-error .checkbox__box { border-color: #C0392B; }
 
 .form__error { font-size: 13px; color: #C0392B; min-height: 0; }
 .form__error:empty { display: none; }
@@ -654,23 +675,27 @@ h1, h2, h3 {
     width: 1px; height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .checkbox {
+    position: relative;
     display: flex;
     gap: 10px;
     align-items: flex-start;
     font-size: 13.5px;
+    font-weight: 400; /* не наследуем 600 от .form__field label */
     color: var(--ink-soft);
     cursor: pointer;
 }
-.checkbox input { position: absolute; opacity: 0; }
+.checkbox input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
 .checkbox__box {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
     margin-top: 1px;
-    border: 1.5px solid var(--line);
+    border: 1.5px solid var(--line-strong);
     border-radius: 6px;
     background: #FDFCFA;
     transition: background-color .2s, border-color .2s;
@@ -692,6 +717,7 @@ h1, h2, h3 {
 .form__hint { font-size: 12.5px; color: var(--ink-soft); text-align: center; }
 
 .form__status { font-size: 14.5px; text-align: center; font-weight: 600; }
+.form__status:empty { display: none; }
 .form__status.is-success { color: var(--green); }
 .form__status.is-error { color: #C0392B; }
 
@@ -706,14 +732,17 @@ h1, h2, h3 {
     gap: 28px;
     padding-bottom: 28px;
 }
-.footer h3 {
+.footer h3,
+.footer .footer__heading {
     color: #F4F7F3;
     font-size: 17px;
     margin-bottom: 12px;
+    font-family: var(--font-body);
+    font-weight: 700;
 }
 .footer ul { list-style: none; display: grid; gap: 8px; font-size: 14.5px; }
 .footer a { color: rgba(234, 240, 236, .85); }
-.footer__disclaimer { font-size: 12.5px; margin-top: 14px; color: rgba(234, 240, 236, .55); max-width: 420px; }
+.footer__disclaimer { font-size: 12.5px; margin-top: 14px; color: rgba(234, 240, 236, .7); max-width: 420px; }
 .footer__bottom {
     border-top: 1px solid rgba(255, 255, 255, .12);
     padding-block: 16px;
@@ -778,5 +807,5 @@ h1, h2, h3 {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
-    .reveal { opacity: 1; transform: none; }
+    .js .reveal { opacity: 1; transform: none; }
 }

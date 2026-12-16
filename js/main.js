@@ -12,41 +12,56 @@
 /* ---------- 1. Шапка: тень при скролле ---------- */
 const header = document.getElementById('header');
 
-const onScroll = () => {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-};
+if (header) {
+    const onScroll = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
 
-onScroll();
-window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+}
 
 /* ---------- 2. Мобильное меню ---------- */
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
 const closeMenu = () => {
+    if (!nav || !burger) return;
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
     burger.setAttribute('aria-label', 'Открыть меню');
     document.body.style.overflow = '';
 };
 
-burger.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('is-open');
-    burger.setAttribute('aria-expanded', String(isOpen));
-    burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-    // Блокируем прокрутку страницы под открытым меню
-    document.body.style.overflow = isOpen ? 'hidden' : '';
-});
+if (burger && nav) {
+    burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', String(isOpen));
+        burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+        // Блокируем прокрутку страницы под открытым меню
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
 
-// Клик по ссылке в меню закрывает его (важно на мобильных)
-nav.addEventListener('click', (e) => {
-    if (e.target.closest('a')) closeMenu();
-});
+    // Клик по ссылке в меню закрывает его (важно на мобильных)
+    nav.addEventListener('click', (e) => {
+        if (e.target.closest('a')) closeMenu();
+    });
 
-// Esc закрывает меню
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeMenu();
-});
+    // Esc закрывает меню и возвращает фокус на кнопку (только если оно открыто)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+            closeMenu();
+            burger.focus();
+        }
+    });
+
+    // Меню раскрылось на весь экран → при ресайзе до десктопа не оставляем
+    // заблокированный скролл и «висящее» открытое состояние
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', (e) => {
+        if (e.matches) closeMenu();
+    });
+}
 
 /* ---------- 3. Появление блоков при скролле ---------- */
 const revealItems = document.querySelectorAll('.reveal');
@@ -74,22 +89,30 @@ const form = document.getElementById('lead-form');
 const statusEl = document.getElementById('form-status');
 
 /**
- * Показывает ошибку под полем и вешает класс has-error.
+ * Показывает ошибку под полем и вешает класс has-error + aria-invalid.
  * @param {HTMLInputElement|HTMLTextAreaElement} input
  * @param {string} message
  */
 const showError = (input, message) => {
     const field = input.closest('.form__field');
-    const errorEl = field.querySelector('.form__error');
-    field.classList.add('has-error');
+    const errorEl = field ? field.querySelector('.form__error') : null;
+    if (field) field.classList.add('has-error');
+    input.setAttribute('aria-invalid', 'true');
     if (errorEl) errorEl.textContent = message;
 };
 
 const clearError = (input) => {
     const field = input.closest('.form__field');
-    field.classList.remove('has-error');
-    const errorEl = field.querySelector('.form__error');
+    if (field) field.classList.remove('has-error');
+    input.removeAttribute('aria-invalid');
+    const errorEl = field ? field.querySelector('.form__error') : null;
     if (errorEl) errorEl.textContent = '';
+};
+
+/** Телефон: 10–15 реальных цифр в допустимом формате. */
+const isPhone = (value) => {
+    const digits = value.replace(/\D/g, '');
+    return /^[\d\s()+-]{10,18}$/.test(value) && digits.length >= 10 && digits.length <= 15;
 };
 
 /**
@@ -97,40 +120,45 @@ const clearError = (input) => {
  * @returns {boolean}
  */
 const validateForm = () => {
-    let valid = true;
+    let firstInvalid = null;
 
     const name = form.elements.name;
     const contact = form.elements.contact;
     const consent = form.elements.consent;
 
-    // Имя: от 2 символов
-    if (name.value.trim().length < 2) {
-        showError(name, 'Пожалуйста, укажите имя (минимум 2 буквы).');
-        valid = false;
-    } else {
-        clearError(name);
-    }
+    const mark = (input, ok, message) => {
+        if (!ok) {
+            showError(input, message);
+            if (!firstInvalid) firstInvalid = input;
+        } else {
+            clearError(input);
+        }
+    };
 
-    // Контакт: телефон (+7..., цифры, скобки, дефисы) или @никнейм в Telegram
+    // Имя: от 2 символов
+    mark(name, name.value.trim().length >= 2, 'Пожалуйста, укажите имя (минимум 2 буквы).');
+
+    // Контакт: телефон (+7..., с реальными цифрами) или @никнейм в Telegram
     const value = contact.value.trim();
-    const isPhone = /^\+?[\d\s()-]{10,18}$/.test(value);
     const isTelegram = /^@[a-zA-Z0-9_]{3,32}$/.test(value);
-    if (!isPhone && !isTelegram) {
-        showError(contact, 'Укажите телефон в формате +7 ... или ник в Telegram, начинающийся с @.');
-        valid = false;
-    } else {
-        clearError(contact);
-    }
+    mark(contact, isPhone(value) || isTelegram,
+        'Укажите телефон в формате +7 ... или ник в Telegram, начинающийся с @.');
 
     // Согласие на обработку ПД — обязательное
-    if (!consent.checked) {
-        showError(consent, 'Без согласия на обработку данных мы не сможем принять заявку.');
-        valid = false;
-    } else {
-        clearError(consent);
-    }
+    mark(consent, consent.checked, 'Без согласия на обработку данных мы не сможем принять заявку.');
 
-    return valid;
+    // Фокус на первое проблемное поле — иначе пользователь не поймёт, что не так
+    if (firstInvalid) firstInvalid.focus();
+
+    return !firstInvalid;
+};
+
+/** Сбрасывает поля и все визуальные состояния ошибок. */
+const resetForm = () => {
+    form.reset();
+    form.querySelectorAll('.form__field.has-error').forEach((el) => el.classList.remove('has-error'));
+    form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    form.querySelectorAll('.form__error').forEach((el) => { el.textContent = ''; });
 };
 
 // Очистка ошибки при исправлении поля
@@ -152,35 +180,48 @@ form.addEventListener('submit', async (e) => {
     submitBtn.disabled = true;
     submitBtn.textContent = 'Отправляю…';
 
+    // Тайм-аут 15 секунд: зависший SMTP не должен замораживать кнопку навсегда
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+
     try {
         const response = await fetch(form.action, {
             method: 'POST',
             body: new FormData(form),
             headers: { 'Accept': 'application/json' },
+            signal: controller.signal,
         });
 
-        // Обработчик может вернуть HTML-страницу ошибки (например, на статичном
-        // хостинге, где нет PHP) — распознаём это по заголовку.
+        // Обработчик может вернуть HTML-страницу (404 на статичном хостинге —
+        // это «демо-режим»; HTML ошибки PHP на рабочем сервере — «ошибка сервера»)
         const contentType = response.headers.get('Content-Type') || '';
         if (!contentType.includes('application/json')) {
-            throw new Error('no-handler');
+            if (response.status === 404) throw new Error('no-handler');
+            throw new Error('server');
         }
 
         const result = await response.json();
         if (!response.ok || !result.ok) {
+            // Показываем понятное сообщение от сервера, если оно есть
             throw new Error(result.message || 'server');
         }
 
-        form.reset();
+        resetForm();
         setStatus('Спасибо! Заявка отправлена — я отвечу вам в течение дня.', 'success');
     } catch (err) {
-        if (err.message === 'no-handler') {
+        if (err.name === 'AbortError') {
+            setStatus('Сервер не ответил за 15 секунд. Напишите мне в Telegram: @anna_vetrova_psih.', 'error');
+        } else if (err.message === 'no-handler') {
             // Демо-режим: страница открыта без PHP (GitHub Pages и т.п.)
             setStatus('Демо-режим: обработчик формы не подключён. Напишите мне напрямую в Telegram — @anna_vetrova_psih.', 'error');
-        } else {
+        } else if (err.message === 'server') {
             setStatus('Не получилось отправить. Попробуйте ещё раз или напишите в Telegram: @anna_vetrova_psih.', 'error');
+        } else {
+            // Понятное сообщение от серверной валидации
+            setStatus(err.message, 'error');
         }
     } finally {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         submitBtn.textContent = 'Записаться на диагностику';
     }
