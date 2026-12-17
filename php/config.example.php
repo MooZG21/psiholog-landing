@@ -14,8 +14,8 @@ return [
     'telegram_chat_id' => '123456789',
 
     // --- Email ---
-    'email_to'   => 'hello@annavetrova.ru',   // куда приходят заявки
-    'email_from' => 'site@annavetrova.ru',    // от кого (должен существовать на хостинге)
+    'email_to'   => '',   // куда приходят заявки
+    'email_from' => '',    // от кого (должен существовать на хостинге)
 
     // --- SMTP (для PHPMailer, вариант A) ---
     // У большинства хостингов есть почтовый ящик с SMTP-доступом.
@@ -23,6 +23,6 @@ return [
     'smtp_host'     => 'smtp.yandex.ru',
     'smtp_port'     => 465,
     'smtp_secure'   => 'ssl',                 // 'ssl' или 'tls'
-    'smtp_username' => 'site@annavetrova.ru', // логин = полный адрес
+    'smtp_username' => '', // логин = полный адрес
     'smtp_password' => 'REPLACE_WITH_APP_PASSWORD',
 ];

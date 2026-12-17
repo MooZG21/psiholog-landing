@@ -9,6 +9,3 @@ Disallow: /README.md
 Disallow: /PORTFOLIO.md
 Disallow: /CHECKLIST.md
 Disallow: /composer.json
-
-# Замените домен на свой после деплоя
-Sitemap: https://annavetrova.ru/sitemap.xml

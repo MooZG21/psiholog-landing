@@ -8,7 +8,10 @@
 
 - HTML5 (семантическая вёрстка), CSS3 (Grid/Flexbox, custom properties), ES6+
 - PHP 7.4+ для обработчика формы (Telegram Bot API + PHPMailer/SMTP)
-- Self-hosted шрифты Cormorant Garamond + Manrope (woff2, сабсеты cyrillic/latin)
+- Self-hosted шрифты Merriweather + Open Sans (woff2, сабсеты cyrillic/latin)
+- Дизайн-токены — по дизайн-файлу `DESIGN.md` (Switch Research): палитра, типографика,
+  отступы, радиусы и движение собраны в `:root` в `css/style.css`. Lato из дизайн-файла
+  без кириллицы, поэтому текст набран Open Sans
 - Ноль внешних запросов: всё хостится на своём домене
 
 ## Структура проекта
@@ -78,11 +81,10 @@ php -S localhost:8000        # если установлен PHP
 
 1. `git init && git add -A && git commit -m "init"`, залить в репозиторий.
 2. Settings → Pages → Source: main / root.
-3. В `index.html`, `robots.txt`, `sitemap.xml` заменить `annavetrova.ru` на реальный домен.
+3. Проверьте превью ссылки в мессенджерах (OG) и добавьте карту сайта в вебмастера.
 
 ## Замены перед продакшеном
 
-- Домен `annavetrova.ru` → свой (canonical, OG, sitemap, robots).
 - Контакты (телефон, Telegram, email) и цены — на реальные.
 - Отзывы — заменить демонстрационные на настоящие (с согласиями).
 - Фото `img/hero-portrait.*`, `img/about-office.*` — при желании на свои

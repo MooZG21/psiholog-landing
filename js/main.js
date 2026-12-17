@@ -25,34 +25,47 @@ if (header) {
 const burger = document.getElementById('burger');
 const nav = document.getElementById('nav');
 
-const closeMenu = () => {
-    if (!nav || !burger) return;
+/* Всё, что остаётся под панелью, на время её открытия выпадает из фокуса и озвучки */
+const background = document.querySelectorAll('#main, .footer, .skip-link');
+
+const isOpen = () => Boolean(nav && nav.classList.contains('is-open'));
+
+const closeMenu = (returnFocus = false) => {
+    if (!nav || !burger || !isOpen()) return;
     nav.classList.remove('is-open');
     burger.setAttribute('aria-expanded', 'false');
     burger.setAttribute('aria-label', 'Открыть меню');
-    document.body.style.overflow = '';
+    // Блокируем корень: overflow-x: clip у html не даёт блокировке через body дойти до вьюпорта
+    document.documentElement.classList.remove('nav-open');
+    background.forEach((el) => { el.inert = false; });
+    if (returnFocus) burger.focus({ preventScroll: true });
+};
+
+const openMenu = () => {
+    nav.classList.add('is-open');
+    burger.setAttribute('aria-expanded', 'true');
+    burger.setAttribute('aria-label', 'Закрыть меню');
+    document.documentElement.classList.add('nav-open');
+    background.forEach((el) => { el.inert = true; });
+    // Панель закрывает весь экран — фокус уходит внутрь неё
+    const firstLink = nav.querySelector('a');
+    if (firstLink) firstLink.focus({ preventScroll: true });
 };
 
 if (burger && nav) {
     burger.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('is-open');
-        burger.setAttribute('aria-expanded', String(isOpen));
-        burger.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
-        // Блокируем прокрутку страницы под открытым меню
-        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (isOpen()) closeMenu();
+        else openMenu();
     });
 
     // Клик по ссылке в меню закрывает его (важно на мобильных)
     nav.addEventListener('click', (e) => {
-        if (e.target.closest('a')) closeMenu();
+        if (e.target.closest('a')) closeMenu(true);
     });
 
     // Esc закрывает меню и возвращает фокус на кнопку (только если оно открыто)
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && nav.classList.contains('is-open')) {
-            closeMenu();
-            burger.focus();
-        }
+        if (e.key === 'Escape' && isOpen()) closeMenu(true);
     });
 
     // Меню раскрылось на весь экран → при ресайзе до десктопа не оставляем
