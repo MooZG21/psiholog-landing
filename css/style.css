@@ -55,15 +55,16 @@
     --on-dark:    rgba(249, 247, 244, .82);   /* текст на --color-2 */
     --on-dark-line: rgba(255, 255, 255, .14); /* линии на --color-2 */
 
-    /* Типографика дизайн-файла */
+    /* Типографика: шкала дизайн-файла поднята на 2px — основной текст 16px читается
+       на телефоне без «прищура»; заголовки секций и hero — как в дизайн-файле */
     --font-head: 'Merriweather', Georgia, 'Times New Roman', serif;
     --font-body: 'Open Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-    --text-xs:   11px;   /* подписи, метаданные */
-    --text-sm:   12px;   /* подписи, вторичный текст */
-    --text-base: 14px;   /* текст по умолчанию */
-    --text-lg:   16px;   /* акценты в тексте, поля форм */
-    --text-xl:   18px;   /* лид-абзацы, пункты меню */
-    --text-2xl:  20px;   /* заголовки карточек */
+    --text-xs:   12px;   /* надзаголовки (киккеры) */
+    --text-sm:   14px;   /* подписи, вторичный текст */
+    --text-base: 16px;   /* текст по умолчанию */
+    --text-lg:   18px;   /* акценты в тексте, поля форм, кнопки */
+    --text-xl:   20px;   /* лид-абзацы, пункты меню */
+    --text-2xl:  24px;   /* заголовки карточек */
     --text-3xl:  36px;   /* заголовки секций */
     --text-4xl:  40px;   /* заголовок hero, цена */
 
@@ -91,13 +92,21 @@
     /* В дизайн-файле теней нет: углубления только у «поднятых» состояний */
     --shadow: 0 8px 24px rgba(26, 32, 44, .10);
 
-    /* Движение: 0.2–0.3 с из дизайн-файла, две кривые */
-    --ease-out: cubic-bezier(.2, .8, .2, 1);          /* отклик на наведение */
-    --ease-move: cubic-bezier(.52, 0, .61, .99);      /* кривая дизайн-файла — для крупных движений */
+    /* Движение: цвет и рамка — быстрый отклик; всё, что движется, — медленно и мягко.
+       Кривая дизайн-файла разгоняется плавно: за первую четверть времени проходит около
+       10% пути, поэтому движение не «выстреливает» */
+    --ease-out: cubic-bezier(.2, .8, .2, 1);          /* цвет, рамка, фокус */
+    --ease-move: cubic-bezier(.52, 0, .61, .99);      /* разгон и мягкая остановка — для движений */
     --dur-fast: 180ms;   /* цвет, рамка, фокус */
-    --dur-base: 280ms;   /* подъём, тень */
-    --dur-menu: 360ms;   /* выезд мобильного меню */
+    --dur-base: 280ms;   /* мелкие движения: стрелка, галочка, тень шапки */
+    --dur-hover: 450ms;  /* увеличение на наведении */
+    --dur-menu: 360ms;   /* выезд мобильного меню, раскрытие FAQ */
     --dur-slow: 480ms;   /* появление блоков */
+
+    /* Увеличение вместо подъёма: элемент растёт, но не смещается вверх */
+    --scale-hover: 1.03; /* кнопки на наведении */
+    --scale-card:  1.02; /* карточки: крупное увеличиваем меньше */
+    --scale-press: .97;  /* нажатие — лёгкое сжатие */
 
     --container: 1200px;
     --header-h: 72px;
@@ -107,7 +116,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-    scroll-behavior: smooth;
+    /* На телефоне и планшете якорь переносит мгновенно: страница в одну колонку длинная,
+       и плавная прокрутка через весь сайт после выбора пункта меню затягивается.
+       Плавной она становится с 1024px (в медиазапросе) */
+    scroll-behavior: auto;
     /* sticky-шапка не перекрывает якоря */
     scroll-padding-top: calc(var(--header-h) + 16px);
     /* Полоса прокрутки не исчезает при блокировке скролла открытым меню — без сдвига макета */
@@ -166,7 +178,7 @@ h3 { font-weight: 400; } /* заголовки карточек — наборн
 .section { padding-block: var(--sp-15) var(--sp-10); }
 
 .section__kicker {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-weight: 700;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -204,8 +216,9 @@ h3 { font-weight: 400; } /* заголовки карточек — наборн
         background-color var(--dur-fast) var(--ease-out),
         border-color var(--dur-fast) var(--ease-out),
         color var(--dur-fast) var(--ease-out),
-        box-shadow var(--dur-base) var(--ease-out),
-        transform var(--dur-base) var(--ease-out);
+        box-shadow var(--dur-hover) var(--ease-move),
+        opacity var(--dur-fast) var(--ease-out),
+        transform var(--dur-hover) var(--ease-move);
 }
 .btn--primary { background: var(--green); color: var(--surface); }
 .btn--primary:hover { background: var(--green-hover); }
@@ -213,14 +226,20 @@ h3 { font-weight: 400; } /* заголовки карточек — наборн
 .btn--ghost:hover { background: var(--head); color: var(--surface); }
 .btn--lg { padding: var(--sp-6) var(--sp-11); font-size: var(--text-xl); }
 
-/* Невидимое поле вокруг кнопки: курсор у её нижнего края не «теряет» кнопку при подъёме */
+/* Невидимое поле вокруг кнопки: курсор рядом с краем не «теряет» её */
 .btn::after { content: ""; position: absolute; inset: -4px; }
 
-/* Подъём — только там, где курсор реально наводится; на таче hover-состояние не «залипает» */
+/* Лёгкое увеличение вместо подъёма: кнопка не «взлетает» и не уезжает из-под курсора.
+   Только там, где курсор реально наводится; на таче hover-состояние не «залипает» */
 @media (hover: hover) {
-    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn:hover { transform: scale(var(--scale-hover)); box-shadow: var(--shadow); }
 }
-.btn:active { transform: translateY(0) scale(.98); transition-duration: var(--dur-fast); }
+/* Нажатие — единственное быстрое движение: отклик на палец должен быть мгновенным */
+.btn:active {
+    transform: scale(var(--scale-press));
+    transition-duration: var(--dur-fast);
+    transition-timing-function: var(--ease-out);
+}
 .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; box-shadow: none; }
 
 /* Видимый фокус с клавиатуры для всех интерактивных элементов */
@@ -239,12 +258,22 @@ a:focus-visible,
 /* Появление при скролле: JS добавляет .is-visible через IntersectionObserver.
    Гейтируем через .js (класс ставится инлайном в <head>): без JavaScript
    страница должна быть полностью видна, а не «пустой».
-   Анимация, а не transition: тогда собственные transition карточек (подсветка, подъём)
-   не перезаписываются и hover остаётся плавным */
+   Анимация, а не transition: тогда собственные transition карточек (подсветка, увеличение)
+   не перезаписываются и hover остаётся плавным. Блоки, вошедшие в кадр одновременно,
+   идут с небольшим шагом (--reveal-delay ставит main.js), а не появляются разом */
 .js .reveal { opacity: 0; }
-.js .reveal.is-visible { opacity: 1; animation: reveal var(--dur-slow) var(--ease-move) both; }
+.js .reveal.is-visible {
+    opacity: 1;
+    animation: reveal var(--dur-slow) var(--ease-move) both;
+    animation-delay: var(--reveal-delay, 0ms);
+}
 @keyframes reveal {
     from { opacity: 0; translate: 0 24px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+/* Появление сообщений формы */
+@keyframes fade-in {
+    from { opacity: 0; translate: 0 -6px; }
     to   { opacity: 1; translate: 0 0; }
 }
 
@@ -400,9 +429,10 @@ a:focus-visible,
 .hero__inner { display: grid; gap: var(--sp-13); }
 
 .hero__kicker {
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: .14em;
+    letter-spacing: .1em; /* длиннее секционных: с .14em на телефоне переносится на две строки */
+    text-wrap: balance;   /* а если всё же переносится — строки равные, без висячего слова */
     text-transform: uppercase;
     color: var(--green);
     margin-bottom: var(--sp-7);
@@ -434,10 +464,12 @@ a:focus-visible,
 /* На телефонах кнопки hero — во всю ширину друг под другом: длинная надпись не мнётся в три строки */
 @media (max-width: 479px) {
     .hero__actions .btn { flex: 1 1 100%; }
+    /* Длинной надписи нужно больше ширины: две строки вместо трёх */
+    .hero__actions .btn--lg { padding-inline: var(--sp-7); }
 }
 /* На самых узких экранах длинная надпись главной кнопки остаётся в две строки */
 @media (max-width: 359px) {
-    .hero__actions .btn--lg { padding-inline: var(--sp-7); font-size: var(--text-lg); }
+    .hero__actions .btn--lg { font-size: var(--text-base); }
 }
 
 .hero__facts {
@@ -498,11 +530,11 @@ a:focus-visible,
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: var(--sp-9);
-    transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+    transition: transform var(--dur-hover) var(--ease-move), box-shadow var(--dur-hover) var(--ease-move), border-color var(--dur-base) var(--ease-out);
 }
 .pain-card:hover { border-color: var(--green); }
 @media (hover: hover) {
-    .pain-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .pain-card:hover { transform: scale(var(--scale-card)); box-shadow: var(--shadow); }
 }
 .pain-card h3 { font-size: var(--text-2xl); margin-bottom: var(--sp-4); }
 .pain-card p { color: var(--ink-soft); font-size: var(--text-base); }
@@ -651,10 +683,13 @@ a:focus-visible,
     margin-bottom: var(--sp-9);
 }
 
+/* На телефоне — «чипы» естественной ширины: цифра «2 800+» не переносится и не растягивает колонку.
+   С планшета — три равные колонки (в медиазапросе 768px) */
 .about__facts {
     list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     gap: var(--sp-4);
     text-align: center;
 }
@@ -663,14 +698,21 @@ a:focus-visible,
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     padding: var(--sp-6) var(--sp-4);
+    max-width: 38%; /* длинная подпись переносится внутри чипа, а не растягивает его */
 }
 .about__facts strong {
     display: block;
     font-family: var(--font-head);
-    font-size: var(--text-2xl);
+    font-size: var(--text-xl); /* меньше заголовков карточек: «2 800+» не переносится в узкой колонке */
+    white-space: nowrap;
     color: var(--head);
 }
 .about__facts span { font-size: var(--text-sm); color: var(--ink-soft); }
+/* Самые узкие экраны: три чипа в ряд не помещаются — встают столбцом на всю ширину */
+@media (max-width: 359px) {
+    .about__facts { flex-direction: column; }
+    .about__facts li { max-width: none; }
+}
 
 /* ---------- 8. Отзывы ---------- */
 .reviews {
@@ -803,7 +845,7 @@ a:focus-visible,
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
     font: inherit;
-    font-size: var(--text-lg); /* 16px: iOS не приближает страницу при фокусе поля */
+    font-size: var(--text-lg); /* 18px (≥ 16px): iOS не приближает страницу при фокусе поля */
     color: var(--ink);
     background: var(--surface);
     transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
@@ -880,6 +922,10 @@ a:focus-visible,
 .form__status:empty { display: none; }
 .form__status.is-success { color: var(--green); }
 .form__status.is-error { color: var(--color-danger); }
+/* Ошибки полей и статус отправки не «выскакивают»: анимация стартует в тот момент,
+   когда элемент с display: none перестаёт быть пустым и попадает в отрисовку */
+.form__error:not(:empty),
+.form__status:not(:empty) { animation: fade-in var(--dur-fast) var(--ease-out); }
 
 /* ---------- 11. Подвал ---------- */
 .footer {
@@ -921,6 +967,9 @@ a:focus-visible,
     .container { padding-inline: var(--sp-12); }
     .section { padding-block: var(--sp-15) var(--sp-13); }
 
+    .about__facts { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .about__facts li { max-width: none; }
+
     .pains__grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-8); }
     .program__steps { grid-template-columns: repeat(3, 1fr); }
     .program__offer { grid-template-columns: 1.6fr 1fr; align-items: center; gap: var(--sp-12); }
@@ -936,6 +985,9 @@ a:focus-visible,
 @media (min-width: 1024px) {
     /* Меню всегда открыто, бургер не нужен */
     .burger { display: none; }
+
+    /* Здесь меню статичное и расстояния короткие — якоря едут плавно */
+    html { scroll-behavior: smooth; }
 
     /* Здесь меню статичное, backdrop-filter шапке уже не мешает */
     .header {
@@ -954,7 +1006,7 @@ a:focus-visible,
         transform: none;
         visibility: visible;
         transition: none;
-        overflow: visible; /* иначе подъём кнопки на hover подрезается верхним краем */
+        overflow: visible; /* иначе увеличенная на hover кнопка подрезается краем */
     }
     .nav__list { flex-direction: row; gap: var(--sp-2); }
     .nav__list > li { opacity: 1; transform: none; transition: none; }

@@ -4,8 +4,9 @@
    1. Шапка: тень при скролле
    2. Мобильное меню (бургер)
    3. Появление блоков при скролле (IntersectionObserver)
-   4. Форма заявки: валидация + отправка на php/send.php
-   5. Прочее: текущий год в подвале
+   4. FAQ: плавное раскрытие вопросов
+   5. Форма заявки: валидация + отправка на php/send.php
+   6. Прочее: текущий год в подвале
    ========================================================================== */
 'use strict';
 
@@ -85,19 +86,76 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 if (!('IntersectionObserver' in window) || reducedMotion) {
     revealItems.forEach((el) => el.classList.add('is-visible'));
 } else {
+    const STAGGER_MS = 60;  // шаг между блоками, вошедшими в кадр одновременно
+    const STAGGER_MAX = 4;  // дальше четвёртого шаг не растёт — длинный ряд не «тянется»
+
     const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target); // анимируем один раз
-            }
+        const shown = entries.filter((entry) => entry.isIntersecting);
+        shown.forEach((entry, i) => {
+            entry.target.style.setProperty('--reveal-delay', `${Math.min(i, STAGGER_MAX) * STAGGER_MS}ms`);
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target); // анимируем один раз
         });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px' });
 
     revealItems.forEach((el) => observer.observe(el));
 }
 
-/* ---------- 4. Форма заявки ---------- */
+/* ---------- 4. FAQ: плавное раскрытие ---------- */
+/* Штатный <details> раскрывается скачком. Клик по <summary> перехватываем и анимируем высоту:
+   при открытии ответ сразу есть в разметке (иначе мигнёт), при закрытии исчезает только в конце.
+   Без Web Animations API или при «уменьшить движение» остаётся штатное поведение */
+const FAQ_DURATION = 360;                         // = --dur-menu в style.css
+const FAQ_EASING = 'cubic-bezier(.52, 0, .61, .99)'; // = --ease-move в style.css
+const faqAnims = new WeakMap(); // незавершённая анимация раскрытия по элементу
+
+/** Высота свёрнутого <details>: summary плюс рамки и внутренние отступы самого вопроса. */
+const closedHeight = (item, summary) => {
+    const cs = getComputedStyle(item);
+    return summary.offsetHeight
+        + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+        + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+};
+
+if (Element.prototype.animate && !reducedMotion) {
+    document.querySelectorAll('.faq-item').forEach((item) => {
+        const summary = item.querySelector('summary');
+        if (!summary) return;
+
+        summary.addEventListener('click', (e) => {
+            e.preventDefault(); // штатное мгновенное раскрытие отменяем — раскрываем сами
+
+            // Клик во время анимации: разворачиваем её с той высоты, которая видна сейчас.
+            // Блок, который ещё закрывается, снова открываем — цель противоположна прошлому клику
+            const from = item.getBoundingClientRect().height;
+            const running = faqAnims.get(item);
+            if (running) running.anim.cancel();
+
+            const closing = running ? !running.closing : item.open;
+            let to;
+            if (closing) {
+                to = closedHeight(item, summary);
+            } else {
+                item.open = true;
+                to = item.offsetHeight;
+            }
+
+            const anim = item.animate(
+                [{ height: `${from}px` }, { height: `${to}px` }],
+                { duration: FAQ_DURATION, easing: FAQ_EASING, fill: 'forwards' }
+            );
+            faqAnims.set(item, { anim, closing });
+            anim.onfinish = () => {
+                faqAnims.delete(item);
+                // Закрытый вид держим до конца: ответ убираем из разметки только теперь
+                if (closing) item.open = false;
+                anim.cancel(); // снимаем фиксированную высоту — дальше блок живёт своей
+            };
+        });
+    });
+}
+
+/* ---------- 5. Форма заявки ---------- */
 const form = document.getElementById('lead-form');
 const statusEl = document.getElementById('form-status');
 
@@ -240,7 +298,7 @@ form.addEventListener('submit', async (e) => {
     }
 });
 
-/* ---------- 5. Прочее ---------- */
+/* ---------- 6. Прочее ---------- */
 // Актуальный год в подвале
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
